@@ -1,0 +1,1359 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FILA キャスティング選択資料</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Sans', 'Meiryo', sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            padding-bottom: 120px; /* フッター用の余白 */
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .axis-section {
+            margin: 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .axis-section:last-child {
+            border-bottom: none;
+        }
+
+        .axis-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px 30px;
+            margin: 0;
+            font-size: 1.8em;
+            font-weight: 400;
+        }
+
+        .axis-content {
+            padding: 30px;
+        }
+
+        .concept-section {
+            background-color: #f8f9fc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .concept-section h3 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .concept-section p {
+            margin: 5px 0;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .talent-category {
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .aspiration-title {
+            color: #e74c3c;
+        }
+
+        .empathy-title {
+            color: #3498db;
+        }
+
+        .category-icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .talent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .talent-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .talent-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .talent-card.aspiration {
+            border-color: #e74c3c;
+        }
+
+        .talent-card.empathy {
+            border-color: #3498db;
+        }
+
+        .talent-card.selected {
+            background-color: #e8f4ff;
+            transform: scale(1.02);
+            border-width: 3px;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .profile-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .talent-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .talent-name a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .talent-name a:hover {
+            color: #3498db;
+            text-decoration: underline;
+        }
+
+        .sns-link {
+            font-size: 0.85em;
+            color: #666;
+            text-decoration: none;
+        }
+
+        .sns-link:hover {
+            color: #3498db;
+        }
+
+        .talent-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .talent-description {
+            background-color: #f8f9fc;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            line-height: 1.5;
+            color: #555;
+            max-height: 80px;
+            overflow: hidden;
+        }
+
+        .selection-checkbox {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+        }
+
+        /* フッター（合計表示エリア） */
+        .footer-summary {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 20px;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .footer-summary.visible {
+            transform: translateY(0);
+        }
+
+        .summary-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            align-items: center;
+        }
+
+        .summary-item {
+            text-align: center;
+        }
+
+        .summary-label {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .summary-value {
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .reset-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background: #c0392b;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            .summary-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .talent-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .talent-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>FILA キャスティング選択資料</h1>
+            <p>ホリプロデジタル 10月キャスティングプラン - タレント選択用</p>
+        </div>
+
+        <div class="axis-section">
+            <h2 class="axis-header">①女友達軸「(私たち)靴と顔が可愛ければOK!」</h2>
+            <div class="axis-content">
+                <div class="concept-section">
+                    <h3>💡 企画コンセプト</h3>
+                    <p><strong>仲良しの友達とFILAのレトロランニングシューズを履いていけば、どんな場所でもOK!</strong></p>
+                    <p>公園でも居酒屋でも、ショッピングでも（ABCマートの中でも！）キマった私でいられるシューズ。</p>
+                </div>
+    
+                <div class="talent-category">
+                    <div class="category-title aspiration-title">
+                        <span class="category-icon">⭐</span>
+                        憧れ (8名)
+                    </div>
+                    <p style="color: #666; margin-bottom: 20px; font-style: italic;">俳優・モデルとしても活躍しているタレントを起用し、ビジュアル面で企画の説得力を持たせる</p>
+                    <div class="talent-grid">
+        
+                        <div class="talent-card aspiration" data-followers="287571" data-price="600000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="景井ひな-女友達軸-憧れ">
+                            <div class="profile-section">
+                                <div class="profile-image">景</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/kagei_hina/' target='_blank'>景井ひな</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/kagei_hina/" target="_blank" class="sns-link">🔗 @kagei_hina</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">287,571</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">600,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                TikTokフォロワー数、国内女性No.1の1000万人超え！Z世代からの知名度抜群！
+熊本県宇城市プロモーション大使を務めながら、直近では大和コネクト証券の広告出演や
+TX「おはスタ」金曜日準レギュラーとしての出演など、幅広く活動中！
+美...
+                            </div>
+                        </div>
+            
+                        <div class="talent-card aspiration" data-followers="463000" data-price="1000000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="佐藤ノア-女友達軸-憧れ">
+                            <div class="profile-section">
+                                <div class="profile-image">佐</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/sugar_79/' target='_blank'>佐藤ノア</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/sugar_79/" target="_blank" class="sns-link">🔗 @sugar_79</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">463,000</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">1,000,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                Z世代を中心に人気のあるマルチな活動をするタレント・インフルエンサー。
+ガールズバンドのVo.でもある。
+明るく親しみやすいキャラクターで同世代に人気。
+ストリート・カジュアル系ファッション中心の投稿が多く、
+Z世代女子向けに共感度の高いコ...
+                            </div>
+                        </div>
+            
+                        <div class="talent-card aspiration" data-followers="436033" data-price="500000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="せきぐちりさ-女友達軸-憧れ">
+                            <div class="profile-section">
+                                <div class="profile-image">せ</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/risa_s_lisa/' target='_blank'>せきぐちりさ</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/risa_s_lisa/" target="_blank" class="sns-link">🔗 @risa_s_lisa</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">436,033</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">500,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                2年半の海外生活で異文化経験豊富な21歳！笑顔とトーク力が魅力の新人タレント。
+2021年のスタースカウト総選挙にて準グランプリを受賞、
+日本帰国後は超十代2024や関西コレクション2024に出演し、
+ドコモ×超十代「ドコドリ」メンバーとし...
+                            </div>
+                        </div>
+            
+                        <div class="talent-card aspiration" data-followers="68000" data-price="150000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="塚本恋乃葉-女友達軸-憧れ">
+                            <div class="profile-section">
+                                <div class="profile-image">塚</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/konoha_tsukamoto/' target='_blank'>塚本恋乃葉</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/konoha_tsukamoto/" target="_blank" class="sns-link">🔗 @konoha_tsukamoto</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">68,000</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">150,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                第46回ホリプロタレントスカウトキャラバンでグランプリ受賞。
+日本テレビ「世界の果てまでイッテQ!」にて新メンバー、出川ガールとして出演中。
+広島ホームテレビ「ピタニュー」、フジテレビONE「プロ野球ニュース」にも
+隔週レギュラーとして出演...
+                            </div>
+                        </div>
+            
+                        <div class="talent-card aspiration" data-followers="159253" data-price="300000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="寺島季咲-女友達軸-憧れ">
+                            <div class="profile-section">
+                                <div class="profile-image">寺</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/kisaki_920/' target='_blank'>寺島季咲</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/kisaki_920/" target="_blank" class="sns-link">🔗 @kisaki_920</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">159,253</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">300,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                ABEMA TV『今日、好きになりました。』や
+日本テレビ『超無敵クラス』などに出演。
+Z世代や大学生への影響力が高い。
+                            </div>
+                        </div>
+            
+                        <div class="talent-card aspiration" data-followers="177701" data-price="450000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="水瀬紗彩耶-女友達軸-憧れ">
+                            <div class="profile-section">
+                                <div class="profile-image">水</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/saaya_minase_/' target='_blank'>水瀬紗彩耶</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/saaya_minase_/" target="_blank" class="sns-link">🔗 @saaya_minase_</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">177,701</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">450,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                1月期テレビ朝日連続ドラマ＆7月期民放ドラマレギュラー出演！
+その他NHKなど出演作が続々と決定している若手女優。
+日本大学芸術学部で美術を学ぶ現役美大生でありながら、10-20代女性向け
+アパレルブランドのモデルを務めるなど、活躍の場を広...
+                            </div>
+                        </div>
+            
+                        <div class="talent-card aspiration" data-followers="39987" data-price="100000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="湯上響花-女友達軸-憧れ">
+                            <div class="profile-section">
+                                <div class="profile-image">湯</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/fantique_/' target='_blank'>湯上響花</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/fantique_/" target="_blank" class="sns-link">🔗 @fantique_</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">39,987</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">100,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                「所さんの目がテン！」準レギュラー出演中！トーク力抜群の知性派ギャルタレント ！
+官公庁のイベント等にも出演し、コメンテーター・MCとして活躍の場を拡大中。
+女性からの支持も多く、ファッションやコスメ、美容においても影響力有。
+学習コンテン...
+                            </div>
+                        </div>
+            
+                        <div class="talent-card aspiration" data-followers="158000" data-price="400000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="𝙃𝘼𝙉𝙅𝙅𝙄 ハンチ-女友達軸-憧れ">
+                            <div class="profile-section">
+                                <div class="profile-image">𝙃</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/hanjji' target='_blank'>𝙃𝘼𝙉𝙅𝙅𝙄 ハンチ</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/hanjji" target="_blank" class="sns-link">🔗 @hanjji</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">158,000</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">400,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                日本にいる韓国人。
+モデルとしても活躍しているインフルエンサー。
+韓国の情報を積極的に発信し憧れを集めている。
+                            </div>
+                        </div>
+            
+                    </div>
+                </div>
+        
+        <div class="axis-section">
+            <h2 class="axis-header">②ファッショニスタ軸</h2>
+            <div class="axis-content">
+                <div class="concept-section">
+                    <h3>💡 企画コンセプト</h3>
+                    <p><strong>街中に馴染む、FILAのレトロランニングシューズ。</strong></p>
+                    <p>公園でも居酒屋でも、ショッピングでもファッショナブルに履きこなせるベーシックなシューズ。</p>
+                </div>
+    
+                <div class="talent-category">
+                    <div class="category-title aspiration-title">
+                        <span class="category-icon">⭐</span>
+                        憧れ (4名)
+                    </div>
+                    <p style="color: #666; margin-bottom: 20px; font-style: italic;">モデルとしても活躍しているタレントを起用し、憧れを強める</p>
+                    <div class="talent-grid">
+        
+                        <div class="talent-card aspiration" data-followers="147000" data-price="500000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="中田クルミ 
+KURUMI NAKATA-ファッショニスタ軸-憧れ">
+                            <div class="profile-section">
+                                <div class="profile-image">中</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/kurumi_nakata/' target='_blank'>中田クルミ 
+KURUMI NAKATA</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/kurumi_nakata/" target="_blank" class="sns-link">🔗 @kurumi_nakata</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">147,000</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">500,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                雑誌『Zipper』の専属モデルなど
+さまざまな雑誌でモデルを務めるほか、DJ、ラジオMC、俳優としても活躍の場を広げる
+                            </div>
+                        </div>
+            
+                        <div class="talent-card aspiration" data-followers="487311" data-price="1000000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="新田さちか-ファッショニスタ軸-憧れ">
+                            <div class="profile-section">
+                                <div class="profile-image">新</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/chacch1/' target='_blank'>新田さちか</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/chacch1/" target="_blank" class="sns-link">🔗 @chacch1</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">487,311</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">1,000,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                青山学院大学準ミス青山に選出し、
+ドラマや映画に出演するなどマルチに活躍中。
+ファッションやメイクに関する投稿が多数。
+                            </div>
+                        </div>
+            
+                        <div class="talent-card aspiration" data-followers="360230" data-price="0">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="藤井サチ-ファッショニスタ軸-憧れ">
+                            <div class="profile-section">
+                                <div class="profile-image">藤</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/sachi_fujii_official/' target='_blank'>藤井サチ</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/sachi_fujii_official/" target="_blank" class="sns-link">🔗 @sachi_fujii_official</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">360,230</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">男性：49%
+女性：51%円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                講談社『ViVi』専属モデルとして活躍。
+最近ではテレビ等の出演も増えており、
+東京MX『堀潤モーニングFLAG』隔週木曜日のレギュラーや
+NHK Eテレ『世界サンライズツアー』のレギュラーとして出演中。
+                            </div>
+                        </div>
+            
+                        <div class="talent-card aspiration" data-followers="20000" data-price="100000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="西川 由莉/Yuri Nishikawa-ファッショニスタ軸-憧れ">
+                            <div class="profile-section">
+                                <div class="profile-image">西</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/yurishan.official/?locale=ja_JP' target='_blank'>西川 由莉/Yuri Nishikawa</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/yurishan.official/?locale=ja_JP" target="_blank" class="sns-link">🔗 @yurishan.official?locale=ja_JP</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">20,000</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">100,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                岡山美少女美人コンテストでグランプリを受賞し、
+JAL機内誌や「anan」などの誌面、
+両備タクシーや日経電子版のTVCMにも起用されている。
+アパレルや美容関連の広告でも活躍し、
+ショート＆ボブスタイルの洗練された魅力を発信中。
+                            </div>
+                        </div>
+            
+                    </div>
+                </div>
+        
+        <div class="axis-section">
+            <h2 class="axis-header">③アーティスティック軸</h2>
+            <div class="axis-content">
+                <div class="concept-section">
+                    <h3>💡 企画コンセプト</h3>
+                    <p><strong>ダンサーなどをメインに「自分らしさ」×「ベーシック」の良さを再訴求。</strong></p>
+                    <p>様々な角度で商品の良さを訴求。</p>
+                </div>
+    
+                <div class="talent-category">
+                    <div class="category-title aspiration-title">
+                        <span class="category-icon">⭐</span>
+                        憧れ (4名)
+                    </div>
+                    <p style="color: #666; margin-bottom: 20px; font-style: italic;">常人離れしたスキルを発揮したクリエイティブで憧れを醸成</p>
+                    <div class="talent-grid">
+        
+                        <div class="talent-card aspiration" data-followers="691980" data-price="850000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="七瀬恋彩-アーティスティック軸-憧れ">
+                            <div class="profile-section">
+                                <div class="profile-image">七</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/bgirlcocoa/' target='_blank'>七瀬恋彩</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/bgirlcocoa/" target="_blank" class="sns-link">🔗 @bgirlcocoa</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">691,980</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">850,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                得意のアクションを武器にメディア出演増加中！！
+Dリーグ「KOSÉ 8ROCKS」所属 プロブレイクダンサー 兼 女優。
+日本のプロダンスリーグ・Dリーグの
+ブレイクダンスチーム「KOSÉ 8ROCKS」に所属するプロダンサー。
+SNSでは...
+                            </div>
+                        </div>
+            
+                        <div class="talent-card aspiration" data-followers="286000" data-price="700000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="hana-アーティスティック軸-憧れ">
+                            <div class="profile-section">
+                                <div class="profile-image">h</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/banghana' target='_blank'>hana</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/banghana" target="_blank" class="sns-link">🔗 @banghana</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">286,000</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">700,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                TWICEのメンバーであるモモの姉。
+ダンスインストラクターとして、活躍。
+直近では韓国のダンスバトルに参加し注目を集めた。
+                            </div>
+                        </div>
+            
+                        <div class="talent-card aspiration" data-followers="177701" data-price="350000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="水瀬紗彩耶-アーティスティック軸-憧れ">
+                            <div class="profile-section">
+                                <div class="profile-image">水</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/saaya_minase_/' target='_blank'>水瀬紗彩耶</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/saaya_minase_/" target="_blank" class="sns-link">🔗 @saaya_minase_</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">177,701</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">350,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                1月期テレビ朝日連続ドラマ＆7月期民放ドラマレギュラー出演！
+その他NHKなど出演作が続々と決定している若手女優。
+日本大学芸術学部で美術を学ぶ現役美大生でありながら、10-20代女性向け
+アパレルブランドのモデルを務めるなど、活躍の場を広...
+                            </div>
+                        </div>
+            
+                        <div class="talent-card aspiration" data-followers="158000" data-price="400000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="𝙃𝘼𝙉𝙅𝙅𝙄 ハンチ-アーティスティック軸-憧れ">
+                            <div class="profile-section">
+                                <div class="profile-image">𝙃</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/hanjji' target='_blank'>𝙃𝘼𝙉𝙅𝙅𝙄 ハンチ</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/hanjji" target="_blank" class="sns-link">🔗 @hanjji</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">158,000</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">400,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                日本にいる韓国人。
+モデルとしても活躍しているインフルエンサー。
+韓国の情報を積極的に発信し憧れを集めている。
+                            </div>
+                        </div>
+            
+                    </div>
+                </div>
+        
+                <div class="talent-category">
+                    <div class="category-title empathy-title">
+                        <span class="category-icon">💙</span>
+                        共感 (5名)
+                    </div>
+                    <p style="color: #666; margin-bottom: 20px; font-style: italic;">親近感のあるインフルエンサーを起用し、企画テーマを自分ごと化させる</p>
+                    <div class="talent-grid">
+        
+                        <div class="talent-card empathy" data-followers="252000" data-price="600000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="樹乃-女友達軸-共感">
+                            <div class="profile-section">
+                                <div class="profile-image">樹</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/juno1511/' target='_blank'>樹乃</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/juno1511/" target="_blank" class="sns-link">🔗 @juno1511</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">252,000</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">600,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                親近感のあるブランドやコーディネートのファッションに関する発信が多く、
+ファッション系の案件と親和性が高い。
+ファッション関連の短尺動画の制作を得意とし、
+ Instagramでは再生回数100万回超えのクリエイティブを多数投稿。
+美容師免...
+                            </div>
+                        </div>
+            
+                        <div class="talent-card empathy" data-followers="112000" data-price="200000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="カヌ-女友達軸-共感">
+                            <div class="profile-section">
+                                <div class="profile-image">カ</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/unick_99/' target='_blank'>カヌ</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/unick_99/" target="_blank" class="sns-link">🔗 @unick_99</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">112,000</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">200,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                演技やダンス、美容、ファッションを中心に発信するZ世代に
+ 人気のインフルエンサー。TikTokでは43万人超のフォロワーを持ち、
+ 表現力豊かなショートドラマ風動画や加工術が話題。
+ また、アパレルブランド「SENSAM」のディレクターと...
+                            </div>
+                        </div>
+            
+                        <div class="talent-card empathy" data-followers="104000" data-price="250000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="Moeka (모에카)-女友達軸-共感">
+                            <div class="profile-section">
+                                <div class="profile-image">M</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/moe.thxx/' target='_blank'>Moeka (모에카)</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/moe.thxx/" target="_blank" class="sns-link">🔗 @moe.thxx</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">104,000</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">250,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                TikTokやYouTubeなどの動画投稿で
+活躍しているZ世代に絶大な人気を誇るインフルエンサーです。
+TikTokフォロワーは70万人越えで韓国アイドルのようなビジュアルが魅力ポイント。
+投稿動画に対するいいね数はなんと2,500万件を...
+                            </div>
+                        </div>
+            
+                        <div class="talent-card empathy" data-followers="106000" data-price="250000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="な み-女友達軸-共感">
+                            <div class="profile-section">
+                                <div class="profile-image">な</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/nami___grm/reels/?locale=ja_JP' target='_blank'>な み</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/nami___grm/reels/?locale=ja_JP" target="_blank" class="sns-link">🔗 @nami___grmreels?locale=ja_JP</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">106,000</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">250,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                ネイリストをしながら、美容レビューやファッションコーデ、
+Vlog、旅行スタイル、ライフスタイルのリアルな日常を豊富に展開している。
+柔らかくて可愛らしい雰囲気の投稿が人気。
+                            </div>
+                        </div>
+            
+                        <div class="talent-card empathy" data-followers="95000" data-price="200000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="横山 天音-女友達軸-共感">
+                            <div class="profile-section">
+                                <div class="profile-image">横</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/amagon5546/' target='_blank'>横山 天音</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/amagon5546/" target="_blank" class="sns-link">🔗 @amagon5546</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">95,000</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">200,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                日常にある“ちょっと笑える瞬間”を切り取る、お笑い発表系クリエイター。
+購入品紹介をユニークな視点で発信しており、思わず最後まで見てしまう投稿が続出！
+親しみやすく飾らない人柄で、SNS上でも着実にファン層を広げています。
+                            </div>
+                        </div>
+            
+                    </div>
+                </div>
+        
+            </div>
+        </div>
+    
+                <div class="talent-category">
+                    <div class="category-title empathy-title">
+                        <span class="category-icon">💙</span>
+                        共感 (5名)
+                    </div>
+                    <p style="color: #666; margin-bottom: 20px; font-style: italic;">親近感のあるインフルエンサーを起用し、等身大のファッショナブルに落とし込む</p>
+                    <div class="talent-grid">
+        
+                        <div class="talent-card empathy" data-followers="233992" data-price="600000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="花山瑞貴-ファッショニスタ軸-共感">
+                            <div class="profile-section">
+                                <div class="profile-image">花</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/mi_smile25/' target='_blank'>花山瑞貴</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/mi_smile25/" target="_blank" class="sns-link">🔗 @mi_smile25</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">233,992</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">600,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                20〜30代女性のファッションアイコン！
+直近では伊藤園「Relaxジャスミンティー」ブランドアンバサダーを務める。
+自身のSNSで発信しているファッションやメイクが、同世代から高い支持を得ている。
+25-34歳の情報感度が良い女性のエンゲ...
+                            </div>
+                        </div>
+            
+                        <div class="talent-card empathy" data-followers="252000" data-price="400000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="樹乃-ファッショニスタ軸-共感">
+                            <div class="profile-section">
+                                <div class="profile-image">樹</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/juno1511/' target='_blank'>樹乃</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/juno1511/" target="_blank" class="sns-link">🔗 @juno1511</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">252,000</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">400,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                親近感のあるブランドやコーディネートのファッションに関する発信が多く、
+ファッション系の案件と親和性が高い。
+ファッション関連の短尺動画の制作を得意とし、
+ Instagramでは再生回数100万回超えのクリエイティブを多数投稿。
+美容師免...
+                            </div>
+                        </div>
+            
+                        <div class="talent-card empathy" data-followers="60000" data-price="200000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="Kiwa-ファッショニスタ軸-共感">
+                            <div class="profile-section">
+                                <div class="profile-image">K</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/kiwa.175cm/' target='_blank'>Kiwa</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/kiwa.175cm/" target="_blank" class="sns-link">🔗 @kiwa.175cm</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">60,000</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">200,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                175cmの高身長を活かしたファッションやライフスタイルを発信している。
+UNIQLOやGRL、しまむらなど身近なブランドを使ったスタイル提案が人気で、
+高身長女性ならではの悩みに寄り添った発信が共感を読んでいる。
+しまむらとのコラボアイテ...
+                            </div>
+                        </div>
+            
+                        <div class="talent-card empathy" data-followers="25000" data-price="100000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="𝗿𝗶𝘀𝗮-ファッショニスタ軸-共感">
+                            <div class="profile-section">
+                                <div class="profile-image">𝗿</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/__risa.n__/' target='_blank'>𝗿𝗶𝘀𝗮</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/__risa.n__/" target="_blank" class="sns-link">🔗 @__risa.n__</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">25,000</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">100,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                美容師で、感度の高いファッションセンスと丁寧なライフスタイルを発信する
+ママクリエイター。シンプルで洗練された着こなしや、日常に寄り添うスタイリングは
+同世代の女性から共感を集めており、美容・ファッション・ママライフなど
+複数ジャンルでのブ...
+                            </div>
+                        </div>
+            
+                        <div class="talent-card empathy" data-followers="18000" data-price="50000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="ベリショのうみ-ファッショニスタ軸-共感">
+                            <div class="profile-section">
+                                <div class="profile-image">ベ</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/umi0818_room/?locale=ja_JP' target='_blank'>ベリショのうみ</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/umi0818_room/?locale=ja_JP" target="_blank" class="sns-link">🔗 @umi0818_room?locale=ja_JP</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">18,000</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">50,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                INFJタイプの30歳会社員で、日常のリアルな一人暮らしVlogを発信している。
+朝活や1週間コーデなど、ちょっと真似してみたくなる日常が共感を呼んでいる。
+特に「社会人の日常」や「時間が足りない」など自分を鼓舞するような投稿が人気。
+素朴...
+                            </div>
+                        </div>
+            
+                    </div>
+                </div>
+        
+            </div>
+        </div>
+    
+                <div class="talent-category">
+                    <div class="category-title empathy-title">
+                        <span class="category-icon">💙</span>
+                        共感 (1名)
+                    </div>
+                    <p style="color: #666; margin-bottom: 20px; font-style: italic;">個性のあるインフルエンサーを起用し、新たなファッションスタイルを見つけた感覚にさせる</p>
+                    <div class="talent-grid">
+        
+                        <div class="talent-card empathy" data-followers="210000" data-price="500000">
+                            <input type="checkbox" class="selection-checkbox" name="selected_talents" value="しげ-アーティスティック軸-共感">
+                            <div class="profile-section">
+                                <div class="profile-image">し</div>
+                                <div class="profile-info">
+                                    <div class="talent-name">
+                                        <a href='https://www.instagram.com/osiige' target='_blank'>しげ</a>
+                                    </div>
+                                    <a href="https://www.instagram.com/osiige" target="_blank" class="sns-link">🔗 @osiige</a>
+                                </div>
+                            </div>
+                            <div class="talent-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">フォロワー数</div>
+                                    <div class="stat-value">210,000</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">金額</div>
+                                    <div class="stat-value">500,000円</div>
+                                </div>
+                            </div>
+                            <div class="talent-description">
+                                堀北真希に似ている、で大バズり。
+平成レトロブームに乗って、現在も人気急上昇中のインフルエンサー。
+                            </div>
+                        </div>
+            
+                    </div>
+                </div>
+        
+            </div>
+        </div>
+    
+    </div>
+
+    <!-- フッター（合計表示エリア） -->
+    <div class="footer-summary" id="footerSummary">
+        <div class="summary-content">
+            <div class="summary-item">
+                <div class="summary-label">選択タレント数</div>
+                <div class="summary-value" id="selectedCount">0</div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-label">合計フォロワー数</div>
+                <div class="summary-value" id="totalFollowers">0</div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-label">合計金額</div>
+                <div class="summary-value" id="totalAmount">¥0</div>
+            </div>
+            <div class="summary-item">
+                <button class="reset-btn" onclick="resetAllSelections()">
+                    🔄 選択をリセット
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 選択状態を管理するオブジェクト
+        const selectionManager = {
+            selectedTalents: new Set(),
+
+            // 数値をフォーマット
+            formatNumber: function(num) {
+                return num.toLocaleString();
+            },
+
+            // 選択状態を更新
+            updateSelection: function() {
+                const checkboxes = document.querySelectorAll('.selection-checkbox:checked');
+                let totalFollowers = 0;
+                let totalAmount = 0;
+                let selectedCount = checkboxes.length;
+
+                checkboxes.forEach(checkbox => {
+                    const card = checkbox.closest('.talent-card');
+                    const followers = parseInt(card.dataset.followers) || 0;
+                    const price = parseInt(card.dataset.price) || 0;
+
+                    totalFollowers += followers;
+                    totalAmount += price;
+                });
+
+                // UI更新
+                document.getElementById('selectedCount').textContent = selectedCount;
+                document.getElementById('totalFollowers').textContent = this.formatNumber(totalFollowers);
+                document.getElementById('totalAmount').textContent = '¥' + this.formatNumber(totalAmount);
+
+                // フッター表示/非表示
+                const footer = document.getElementById('footerSummary');
+                if (selectedCount > 0) {
+                    footer.classList.add('visible');
+                } else {
+                    footer.classList.remove('visible');
+                }
+            },
+
+            // カードの選択状態を視覚的に更新
+            updateCardVisuals: function(card, isSelected) {
+                if (isSelected) {
+                    card.classList.add('selected');
+                } else {
+                    card.classList.remove('selected');
+                }
+            }
+        };
+
+        // 全選択をリセット
+        function resetAllSelections() {
+            const checkboxes = document.querySelectorAll('.selection-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+                const card = checkbox.closest('.talent-card');
+                selectionManager.updateCardVisuals(card, false);
+            });
+            selectionManager.updateSelection();
+        }
+
+        // DOMが読み込まれたら実行
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('.selection-checkbox');
+
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const card = this.closest('.talent-card');
+                    const isSelected = this.checked;
+
+                    // カードの見た目を更新
+                    selectionManager.updateCardVisuals(card, isSelected);
+
+                    // 合計を更新
+                    selectionManager.updateSelection();
+                });
+            });
+
+            // カード全体をクリックしてもチェックボックスを切り替え
+            document.querySelectorAll('.talent-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    // リンクやチェックボックス自体のクリックは除外
+                    if (e.target.tagName === 'A' || e.target.tagName === 'INPUT') {
+                        return;
+                    }
+
+                    const checkbox = this.querySelector('.selection-checkbox');
+                    checkbox.checked = !checkbox.checked;
+
+                    // changeイベントを手動で発火
+                    checkbox.dispatchEvent(new Event('change'));
+                });
+            });
+
+            // 初期状態の更新
+            selectionManager.updateSelection();
+        });
+
+        // 選択された項目をコンソールに出力（デバッグ用）
+        function logSelectedTalents() {
+            const selected = [];
+            const checkboxes = document.querySelectorAll('.selection-checkbox:checked');
+
+            checkboxes.forEach(checkbox => {
+                const card = checkbox.closest('.talent-card');
+                const name = card.querySelector('.talent-name').textContent.trim();
+                const followers = card.dataset.followers;
+                const price = card.dataset.price;
+
+                selected.push({
+                    name: name,
+                    followers: parseInt(followers),
+                    price: parseInt(price),
+                    category: checkbox.value
+                });
+            });
+
+            console.log('選択されたタレント:', selected);
+            return selected;
+        }
+    </script>
+</body>
+</html>
